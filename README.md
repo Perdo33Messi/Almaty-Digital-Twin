@@ -1,2 +1,97 @@
-# Almaty-Digital-Twin
-Explore Almaty and the Tian Shan in an interactive 3D map with five languages and an offline build.
+# Almaty Digital Twin
+
+Fly from the streets of Almaty to the snowfields of the Tian Shan. Follow the Esentai River at low altitude, circle Big Almaty Lake, or take the controls and explore at your own pace.
+
+<!-- DEMO -->
+[**Open the 3D map**](https://perdo33messi.github.io/Almaty-Digital-Twin/) · [River flight](https://perdo33messi.github.io/Almaty-Digital-Twin/#river) · [Big Almaty Lake](https://perdo33messi.github.io/Almaty-Digital-Twin/#lake) · [Tian Shan](https://perdo33messi.github.io/Almaty-Digital-Twin/#peaks) · [Data](DATA.md)
+<!-- /DEMO -->
+
+[中文部署说明](PUBLISH.zh-CN.md)
+
+![Hotel Kazakhstan and the Kök Töbe TV tower against the foothills of the Tian Shan](docs/images/almaty.jpg)
+
+The explorer runs in a browser and uses local map data. No API key or map server is required. The interface is available in **English, 中文, Русский, Қазақша and Deutsch**.
+
+## Take a flight
+
+| [Big Almaty Lake](docs/images/big-almaty-lake.jpg) · 6 | [Tian Shan](docs/images/tian-shan.jpg) · 7 |
+| --- | --- |
+| ![Lake reflections and forested slopes](docs/images/big-almaty-lake.jpg) | ![Snow-covered peaks south of Almaty](docs/images/tian-shan.jpg) |
+
+[**Esentai River · 5**](https://perdo33messi.github.io/Almaty-Digital-Twin/#river)
+
+[![Low flight over the tree-lined Esentai channel](docs/images/esentai.jpg)](https://perdo33messi.github.io/Almaty-Digital-Twin/#river)
+
+Press **5**, **6** or **7** and wait for the camera to arrive. The button above the destination strip starts a river flight or an orbit. Drag the scene to take over. Use the sun, sunset and moon controls to see the same place under different lighting.
+
+## Run locally
+
+From the repository root, start a static server with Python 3.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Open [the city](http://127.0.0.1:8000/) or [the lake](http://127.0.0.1:8000/?lang=en#lake). The web version loads separate data files over HTTP. For a file you can open directly, use the offline build below.
+
+For reflections and moving water, use a browser with WebGL 2 and graphics acceleration. A WebAssembly renderer provides a simpler view on devices without WebGL 2. Select the lower quality preset if navigation is slow.
+
+### Offline build
+
+```sh
+python3 tools/build.py
+```
+
+Open `dist/Almaty.html` in a browser. The build uses only the Python standard library. It embeds the code, map data, thumbnails and aerial imagery in one file.
+
+### Controls
+
+| Action | Desktop |
+| --- | --- |
+| Rotate or tilt | Left drag |
+| Pan | Right drag or Shift + drag |
+| Zoom | Wheel or + / − |
+| Move, climb or descend | W A S D, E / Q |
+| Turn, tilt or move faster | Arrow keys, Shift |
+| Jump to a destination | 1–8 |
+| Play or stop the tour | Space |
+| Hide or restore controls | V |
+| Measure a route and export GeoJSON | M, then click points |
+| Reset to the city or exit the current tool | R or Esc |
+
+On touchscreens, drag with one finger to rotate, use two fingers to pan or pinch to zoom, and swipe the destination strip to see all eight views.
+
+## Explore the data
+
+The terrain spans **76.8 × 76.8 km**. The city model contains **118,625 building and building-part records** and **42,036 road and path segments**. Select a building to see the source of its height. Turn on the height-source layer for a citywide comparison. You can also import a local georeferenced image from the layers panel.
+
+This is a visual reconstruction. Most building heights are estimates. Snow cover, lighting, vehicle traffic and water movement are simulated. The high-resolution aerial view covers a small section of the Kazachka trail. See [Data and accuracy](DATA.md) for source dates, resolution, coordinates and limitations.
+
+## Development
+
+The live site is the `docs/` directory. The scripts run in the order listed in [index.html](docs/index.html). The browser caches assets separately and requests the large trail image only when needed.
+
+| Path | Purpose |
+| --- | --- |
+| [src/scene.js](docs/src/scene.js) and [src/assets.js](docs/src/assets.js) | Scene state, coordinate transforms, asset loading and binary decoders |
+| [src/terrain.js](docs/src/terrain.js), [city.js](docs/src/city.js), [water.js](docs/src/water.js) | Terrain tiles, buildings, trees, traffic and river geometry |
+| [src/shaders.js](docs/src/shaders.js), [renderer.js](docs/src/renderer.js), [fallback.js](docs/src/fallback.js) | WebGL shading, lake reflections and the WebAssembly fallback |
+| [src/start.js](docs/src/start.js), [flight.js](docs/src/flight.js), [controls.js](docs/src/controls.js) | Shareable destinations, flight paths and user input |
+| [src/tools.js](docs/src/tools.js), [imagery.js](docs/src/imagery.js), [i18n.js](docs/src/i18n.js) | Measurement, image import and translations |
+
+Run `python3 tests/check.py` to validate the assets and local references. If Node.js is installed, this also checks JavaScript syntax. The optional browser tests require Python Playwright and Chromium.
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+python3 tests/browser.py
+python3 tests/browser.py --webgl
+python3 tools/build.py
+python3 tests/browser.py --offline
+```
+
+## Credits
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Contains modified Copernicus Sentinel data 2025 and Copernicus WorldDEM-30. Aerial imagery © KazAlpineClub / Viktor Kho, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [DATA.md](DATA.md) for the full notices and data licenses.
+
+[Three.js](https://threejs.org/), [fflate](https://github.com/101arrowz/fflate), [Proj4js](https://github.com/proj4js/proj4js) and [GeoTIFF.js](https://geotiffjs.github.io/) ship with their license notices in [docs/vendor](docs/vendor/). The project does not specify a separate open-source license for the original application code.
