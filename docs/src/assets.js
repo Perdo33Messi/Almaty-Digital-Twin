@@ -8,6 +8,8 @@ class AssetError extends Error {}
 function textureImage(name) {
   return new Promise((resolve, reject) => {
     const image = new Image();
+    // A static host may redirect large images to a CDN. Keep them readable by Canvas and WebGL.
+    if (!inlineAssets) image.crossOrigin = 'anonymous';
     image.onload = () => resolve(image);
     image.onerror = () => reject(new AssetError(name));
     image.src = assetUrl(name);
