@@ -3,7 +3,7 @@
 Find a street, walk through Almaty in third person, then fly up to the snowfields of the Tian Shan.
 
 <!-- DEMO -->
-[**Open the 3D map**](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/c22d27a6d49578c6e0c0e77fb88c61f47a0ffe91/docs/index.html) · [River flight](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/c22d27a6d49578c6e0c0e77fb88c61f47a0ffe91/docs/index.html#river) · [Big Almaty Lake](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/c22d27a6d49578c6e0c0e77fb88c61f47a0ffe91/docs/index.html#lake) · [Tian Shan](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/c22d27a6d49578c6e0c0e77fb88c61f47a0ffe91/docs/index.html#peaks) · [Data](https://github.com/Perdo33Messi/Almaty-Digital-Twin/blob/main/DATA.md)
+[**Open the 3D map**](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/58a5cb2e7659cd2c56aeece6d48ca9d6ee2d92df/docs/index.html) · [**Walk in Almaty**](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/58a5cb2e7659cd2c56aeece6d48ca9d6ee2d92df/docs/index.html#walk) · [River flight](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/58a5cb2e7659cd2c56aeece6d48ca9d6ee2d92df/docs/index.html#river) · [Big Almaty Lake](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/58a5cb2e7659cd2c56aeece6d48ca9d6ee2d92df/docs/index.html#lake) · [Tian Shan](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/58a5cb2e7659cd2c56aeece6d48ca9d6ee2d92df/docs/index.html#peaks) · [Data](https://github.com/Perdo33Messi/Almaty-Digital-Twin/blob/main/DATA.md)
 
 The interactive preview loads this public repository through [raw.githack.com](https://raw.githack.com/). If you see an external content notice, select **Open the page**. For the river flight, choose **Follow the river** after the map opens.
 <!-- /DEMO -->
@@ -33,9 +33,9 @@ Walking uses approximate building outlines and a terrain model. Simulated traffi
 | --- | --- |
 | ![Lake reflections and forested slopes](docs/images/big-almaty-lake.jpg) | ![Snow-covered peaks south of Almaty](docs/images/tian-shan.jpg) |
 
-[**Esentai River · 5**](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/c22d27a6d49578c6e0c0e77fb88c61f47a0ffe91/docs/index.html#river)
+[**Esentai River · 5**](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/58a5cb2e7659cd2c56aeece6d48ca9d6ee2d92df/docs/index.html#river)
 
-[![Low flight over the tree-lined Esentai channel](docs/images/esentai.jpg)](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/c22d27a6d49578c6e0c0e77fb88c61f47a0ffe91/docs/index.html#river)
+[![Low flight over the tree-lined Esentai channel](docs/images/esentai.jpg)](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/58a5cb2e7659cd2c56aeece6d48ca9d6ee2d92df/docs/index.html#river)
 
 Press **5**, **6** or **7** and wait for the camera to arrive. The button above the destination strip starts a river flight or an orbit. Drag the scene to take over. Use the sun, sunset and moon controls to see the same place under different lighting.
 
