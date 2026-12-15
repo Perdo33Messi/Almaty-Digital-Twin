@@ -8,7 +8,7 @@ Find a street, walk through Almaty in third person, then fly up to the snowfield
 The interactive preview loads this public repository through [raw.githack.com](https://raw.githack.com/). If you see an external content notice, select **Open the page**. For the river flight, choose **Follow the river** after the map opens.
 <!-- /DEMO -->
 
-[中文部署说明](PUBLISH.zh-CN.md)
+[中文地图](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/58a5cb2e7659cd2c56aeece6d48ca9d6ee2d92df/docs/index.html?lang=zh) · [直接进入步行模式](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/58a5cb2e7659cd2c56aeece6d48ca9d6ee2d92df/docs/index.html?lang=zh#walk) · [中文部署说明](PUBLISH.zh-CN.md)
 
 ![Hotel Kazakhstan and the Kök Töbe TV tower against the foothills of the Tian Shan](docs/images/almaty.jpg)
 
@@ -16,9 +16,15 @@ The explorer runs in a browser and uses local map data. No API key or map server
 
 ## Explore on foot
 
-The city opens facing **grid north**. Drag to rotate. The compass returns to north, and ordinary destination changes preserve your heading. Tour and flight controls start their own camera movements only when selected.
+| Find Dostyk Avenue | Walk along the avenue |
+| --- | --- |
+| ![Dostyk Avenue highlighted on the map with its Kazakh and Russian names](screenshots/dostyk-map.jpg) | ![Third-person view of the traveller on tree-lined Dostyk Avenue](screenshots/dostyk-walk.jpg) |
 
-Choose **Streets** to search the local index. Try **Dostyk**, **Достық**, or **Абай**. Click any street label to see its names and coordinates, check that point on Google Maps or choose **Walk from here**. The labels adapt to zoom and screen space. Toggle **Street names** in Layers.
+The map opens with **north at the top**. Drag to rotate, then click the compass to face north again. Switching destinations keeps your heading. Selecting a tour or flight lets the camera follow the route.
+
+Select **Streets**, search for **Dostyk** or **Достық**, then choose **Walk from here**. You can also click a street label to see its local names, check the coordinates on Google Maps or start walking there.
+
+The map shows names for **9,021 street and path segments** from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Zoom in for smaller streets, or toggle **Street names** in Layers.
 
 - Click **Walk** or press **F** to begin near the map centre. The fragment `#walk` opens the city on foot.
 - Move with **WASD** or the **arrow keys**. Hold **Shift** to run. Drag to look around and scroll to adjust the camera distance.
@@ -26,6 +32,19 @@ Choose **Streets** to search the local index. Try **Dostyk**, **Достық**, 
 - Click **Exit walk** or press **Esc** to return to the map where you stopped.
 
 Walking uses approximate building outlines and a terrain model. Simulated traffic pauses during a walk. The map works offline. An optional Google Maps link opens the selected simulated location in a separate tab.
+
+<details>
+<summary>中文操作指南</summary>
+
+地图默认北朝上。拖动可旋转视角，点击顶部指南针可重新朝北。切换景点时会保留当前朝向。
+
+1. 点击 **街道**，搜索 **Dostyk** 或 **Достық**，选择结果后点击 **从这里步行**。也可以按 **F** 从地图中心附近出发。
+2. 电脑上用 **WASD** 或方向键移动，按住 **Shift** 奔跑，拖动鼠标转动视角。手机上用左下角摇杆移动，拖动画面转向。
+3. 点击 **退出步行** 或按 **Esc**，地图会回到你停下的位置。
+
+街名来自 OpenStreetMap。没有名称记录的路段保持空白。街道详情中的 Google 地图链接可用于核对位置。
+
+</details>
 
 ## Take a flight
 
