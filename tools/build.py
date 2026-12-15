@@ -29,7 +29,7 @@ def bundle():
     html = re.sub(r'(?:assets/thumbs|images)/[a-z-]+\.jpg', lambda m: data_url(SITE / m[0]), html)
     names = [
         "city.webp", "region.webp", "shore.webp", "stone.webp", "relief.webp",
-        "kazachka.webp", "terrain.bin.gz", "vectors.bin.gz", "trees.bin.gz",
+        "kazachka.webp", "terrain.bin.gz", "vectors.bin.gz", "trees.bin.gz", "streets.json.gz",
         "software.wasm",
     ]
     assets = {name: data_url(SITE / "assets" / name) for name in names}

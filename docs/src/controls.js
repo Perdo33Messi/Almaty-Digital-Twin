@@ -5,7 +5,7 @@ function nice(m) {
   return m / r >= 5 ? 5 * r : m / r >= 2 ? 2 * r : r;
 }
 function compass() {
-  if (Math.abs(lastCompass - eye.yaw) < 0.07) return;
+  if (Math.abs(lastCompass - eye.yaw) < 0.07 && Math.round(lastCompass) === Math.round(eye.yaw)) return;
   lastCompass = eye.yaw;
   let g = hcan.getContext('2d');
   g.setTransform(2, 0, 0, 2, 0, 0);
@@ -35,7 +35,7 @@ function compass() {
   g.fill();
   g.font = 'bold 17px Arial';
   g.fillStyle = '#fff';
-  g.fillText((Math.round(yaw) % 360) + '°', 210, 13);
+  g.fillText((Math.round(yaw) % 360 === 0 ? 'N  ' : '') + (Math.round(yaw) % 360) + '°', 210, 13);
 }
 let mapSpan = 2500;
 function miniMap() {
@@ -43,7 +43,7 @@ function miniMap() {
     z = orthoMode ? oz : eye.z,
     w = mini.width,
     h = mini.height;
-  let span = orthoMode ? 120 : clamp(eye.d * 2.65, 1450, 22000),
+  let span = orthoMode ? 120 : walk.active ? 310 : clamp(eye.d * 2.65, 1450, 22000),
     code = [Math.round(x), Math.round(z), Math.round(eye.yaw), Math.round(span), orthoMode, orthoZoom].join(
       '/',
     );
@@ -153,6 +153,7 @@ function hud(t) {
       w = el.offsetWidth || 106;
     vis =
       vis &&
+      !walk.active &&
       selected !== -1 &&
       layers.pins &&
       !measureActive &&
@@ -193,6 +194,7 @@ function hud(t) {
     }
     el.style.visibility = vis ? 'visible' : 'hidden';
   }
+  drawStreetNames(t, used);
 }
 function input(c) {
   let down = 0,
@@ -225,7 +227,10 @@ function input(c) {
       dy = cur.y - prev.y;
     traveled += dist(dx, dy);
     if (cur.l && prev.l) zoom(clamp(prev.l / cur.l, 0.65, 1.6), cur.x, cur.y);
-    if (orthoMode) {
+    if (walk.active) {
+      target.yaw -= dx * 0.31;
+      target.ang = clamp(target.ang + dy * 0.19, 2, 57);
+    } else if (orthoMode) {
       ox -= dx / orthoScale;
       oz -= dy / orthoScale;
       drawOrtho();
@@ -242,7 +247,7 @@ function input(c) {
   c.onpointerup = (e) => {
     pointers.delete(e.pointerId);
     prev = Array.from(pointers.values())[0] || null;
-    if (e.button === 0 && traveled < 6 && !pointers.size) {
+    if (!walk.active && e.button === 0 && traveled < 6 && !pointers.size) {
       let t = performance.now(),
         x = e.clientX,
         y = e.clientY;
@@ -326,7 +331,7 @@ function positionPanel() {
     $('topBtn').innerText = '3D';
     navs.forEach((b) => b.classList.remove('chosen'));
     selected = -2;
-    Object.assign(target, { x, z, alt: 0, ang: 89.99, yaw: 0, d: 530 });
+    Object.assign(target, { x, z, alt: 0, ang: 89.99, yaw: eye.yaw, d: 530 });
     Object.assign(eye, target);
     dirty = 1;
     pendingCity = pendingGround = true;
@@ -335,6 +340,7 @@ function positionPanel() {
 }
 
 function initUI() {
+  initExploration();
   $('coord').onclick = positionPanel;
   document.querySelectorAll('[data-icon]').forEach((n) => {
     n.innerHTML = icon(n.dataset.icon);
@@ -360,7 +366,7 @@ function initUI() {
     }
     setAuto(true);
   };
-  $('resetBtn').onclick = () => go(0);
+  $('resetBtn').onclick = () => go(0, false, true);
   $('topBtn').onclick = setFlat;
   $('direction').onclick = north;
   $('layerBtn').onclick = panelLayers;
@@ -418,6 +424,7 @@ function initUI() {
   window.addEventListener('blur', () => {
     keys.clear();
     pointers.clear();
+    releasePad();
   });
   document.onkeydown = (e) => {
     if (
@@ -437,6 +444,20 @@ function initUI() {
       toggleUI();
       if (e.code === 'Escape') return;
     }
+    if (e.code === 'KeyF' && !e.repeat && !orthoMode) {
+      if (walk.active) stopWalking();
+      else startWalking(currentPanel === 'street' ? selectedStreet : null);
+      return;
+    }
+    if (walk.active) {
+      if (e.code === 'Escape') {
+        if (currentPanel) closePanel();
+        else stopWalking();
+      } else if (/^(Key[WASD]|Arrow.*|Shift.*)$/.test(e.code)) {
+        keys.add(e.code);
+      } else if (e.code === 'KeyR') north();
+      return;
+    }
     if (e.code === 'Escape') {
       if (currentPanel) closePanel();
       else if (measureActive) clearMeasure();
@@ -445,7 +466,7 @@ function initUI() {
       return;
     }
     if (e.code === 'Space' && !e.repeat) return $('tour').click();
-    if (e.code === 'KeyR') return go(0);
+    if (e.code === 'KeyR') return go(0, false, true);
     if (e.code === 'KeyM' && !e.repeat) return ruler();
     if (e.key === '+' || e.key === '=') zoom(0.85);
     if (e.key === '-') zoom(1 / 0.85);

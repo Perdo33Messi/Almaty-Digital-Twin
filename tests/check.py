@@ -1,5 +1,6 @@
 """Run offline consistency checks with the standard library and optionally Node.js."""
 import gzip
+import json
 import re
 import shutil
 import subprocess
@@ -16,7 +17,7 @@ def check():
     assert scripts[-1] == 'src/start.js'
     assert {SITE / p for p in scripts} == set(SITE.glob('**/*.js'))
     for rel in re.findall(r'(?:src|href)="([^"]+)"', html):
-        if not rel.startswith('#'):
+        if not rel.startswith(('#', 'https://')):
             assert (SITE / rel).is_file(), rel
     thumbs = set(re.findall(r"url\('((?:assets/thumbs|images)/[a-z-]+\.jpg)'\)", html))
     assert len(thumbs) == 6 and all((SITE/p).read_bytes().startswith(b'\xff\xd8') for p in thumbs)
@@ -43,6 +44,12 @@ def check():
         raise ValueError('Incomplete vector header')
 
     assert [count(), count(), count()] == [118625, 59088, 2175]
+    streets = json.loads(gzip.decompress((assets / 'streets.json.gz').read_bytes()))
+    assert len(streets['ids']) == 59088
+    assert sum(i != 0 for i in streets['ids']) == 9021
+    assert set(streets['ids']) == set(range(1 + len(streets['names'])))
+    assert all(len(row) == 4 and any(row) for row in streets['names'])
+    assert streets['stats']['unmatched'] == streets['stats']['conflicting'] == 0
     for doc in ['README.md', 'DATA.md', 'PUBLISH.md']:
         for rel in re.findall(r'\]\(([^)]+)\)', (ROOT/doc).read_text(encoding='utf-8')):
             if not rel.startswith(('http://','https://','#')):

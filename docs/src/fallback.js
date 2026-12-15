@@ -38,7 +38,7 @@ function softwareRenderer() {
       fly ||
       auto ||
       pointers.size ||
-      keys.size ||
+      keys.size || (walk.active && walk.speed > 0.05) ||
       ['ang', 'yaw', 'x', 'z', 'd', 'alt'].some((k) => Math.abs(eye[k] - target[k]) > 0.08);
     let cap = speed ? [515, 724, 880][quality] : [1040, 1650, 2580][quality];
     let f = Math.min(
@@ -59,6 +59,7 @@ function softwareRenderer() {
       U.photo.value,
       U.source.value,
       syncEpoch,
+      walk.active ? walk.avatar.frame : 0,
       layers.trees,
       layers.build,
       layers.roads,
@@ -146,6 +147,7 @@ function softwareRenderer() {
         entries.set(b.grove.prep);
         r.trees(rand.length);
       }
+      if (walk.active) draw(walk.avatar.softwareMesh(), 1);
       if (!lastFrame || lastFrame.width !== w || lastFrame.height !== h) {
         lastFrame = pixels(w, h);
         im = lastFrame.getContext('2d').createImageData(w, h);

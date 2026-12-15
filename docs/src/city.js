@@ -593,7 +593,7 @@ function initCars() {
   for (let i = 0; i < carCount; i++) carMesh.setColorAt(i, new T.Color(colors[i % 10]));
 }
 function vehicles() {
-  traffic.visible = layers.cars && layers.roads && !flat && eye.d < 3100 && U.photo.value < 0.5;
+  traffic.visible = !walk.active && layers.cars && layers.roads && !flat && eye.d < 3100 && U.photo.value < 0.5;
   if (!traffic.visible) return;
   if (dist(eye.x - carCenter.x, eye.z - carCenter.y) > 630) {
     carCenter.set(eye.x, eye.z);

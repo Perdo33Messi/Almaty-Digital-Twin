@@ -1892,3 +1892,195 @@ noscript {
 #scale {
   white-space: nowrap;
 }
+
+/* Street atlas and third-person controls */
+#streetLabels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#explore, #address, #walkHelp {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 16px;
+  background: #0b1c28e0;
+  font-size: 14px;
+  font-weight: 600;
+}
+#explore {
+  left: var(--edge);
+  top: 102px;
+}
+#explore button, #leaveWalk, #streetHere {
+  height: 38px;
+  border-radius: 11px;
+  padding: 0 13px;
+  gap: 7px;
+}
+#explore svg, #leaveWalk svg, #streetHere svg, #startHere svg, #roadGoogle svg {
+  width: 18px;
+  height: 18px;
+}
+#walkBtn, #leaveWalk {
+  background: var(--lime);
+  color: #0a3027;
+}
+#walkBtn:hover, #leaveWalk:hover { background: #bdffe7 }
+#streetQuery {
+  width: 100%;
+  padding: 11px 13px;
+  background: #ffffff0c;
+  border: 1px solid #ffffff49;
+  color: white;
+  font-size: 16px;
+  margin: 12px 0 8px;
+  border-radius: 11px;
+  outline: none;
+  user-select: text;
+}
+#streetQuery:focus { border-color: var(--lime) }
+#streetList button {
+  width: 100%;
+  justify-content: space-between;
+  padding: 12px 4px;
+  border-top: 1px solid #ffffff24;
+  text-align: left;
+  gap: 13px;
+}
+#streetList span { overflow-wrap: anywhere; }
+#streetList em {
+  color: var(--lime);
+  font: 12px ui-monospace, monospace;
+  white-space: nowrap;
+}
+#panel #streetList small { margin: 2px 0 0; display: block; }
+#panel #matchCount { display: block; margin: 5px 0 10px; }
+#roadDetails { margin-top: 12px; overflow-wrap: anywhere; }
+#roadDetails b { font-size: 18px; }
+#roadDetails p { white-space: pre-line; line-height: 1.8; }
+#startHere { gap: 7px; }
+#roadGoogle {
+  margin: 17px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  gap: 8px;
+}
+.ortho #explore, .ortho #streetLabels, .measure #explore,
+.walking :is(#explore,#streetLabels,#coord,#markers,#tools,#tele,#dockArea,#showFlight,#legend,#dataBtn,#helpBtn) {
+  display: none;
+}
+.walking #mapbox { pointer-events: none; }
+#address {
+  top: 98px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 32px);
+}
+#streetHere {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  white-space: nowrap;
+  min-width: 0;
+}
+#streetHere b {
+  font-weight: 600;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#streetHere svg:first-child { color: var(--lime); }
+#streetHere svg:last-child { width: 14px; opacity: .64; }
+#leaveWalk { white-space: nowrap; }
+#walkHelp {
+  bottom: max(48px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 18px;
+  font-size: 13px;
+  white-space: nowrap;
+  font-weight: 500;
+  transition: opacity 1s;
+  pointer-events: none;
+}
+#walkHelp.quiet { opacity: 0; }
+#pad, #walkHelp span + span { display: none; }
+@media (max-width: 740px), (pointer: coarse), (max-height: 580px) {
+  #walkHelp span:first-child { display: none; }
+  #walkHelp span + span { display: block; }
+  #pad {
+    display: grid;
+    place-items: center;
+    width: clamp(102px, 28vw, 136px);
+    aspect-ratio: 1;
+    position: absolute;
+    bottom: max(46px, calc(env(safe-area-inset-bottom) + 14px));
+    left: max(23px, env(safe-area-inset-left));
+    border: 1px solid #f3ffffa1;
+    box-shadow: inset 0 0 0 7px #ffffff0d, 0 3px 14px #0a29334a;
+    border-radius: 50%;
+    touch-action: none;
+    background: #091b2882;
+    cursor: grab;
+  }
+  #pad div {
+    border-radius: 50%;
+    width: 42%;
+    aspect-ratio: 1;
+    background: var(--lime);
+    box-shadow: 0 4px 12px #041e3075;
+    pointer-events: none;
+  }
+  .walking #mapbox { display: none; }
+}
+@media (max-width: 740px), (max-height: 580px) {
+  #explore { top: 105px; font-size: 13px; padding: 4px; border-radius: 14px; }
+  #explore button, #leaveWalk, #streetHere { padding: 0 10px; height: 34px; gap: 5px; }
+  #address { top: 103px; font-size: 12px; }
+  #walkHelp {
+    left: auto;
+    right: var(--edge);
+    bottom: 61px;
+    max-width: calc(100vw - 165px);
+    font-size: 12px;
+    padding: 10px;
+    transform: none;
+    white-space: normal;
+    text-align: center;
+  }
+  #app:has(#panel:not([hidden])) #explore { visibility: hidden; }
+}
+@media (max-width: 520px) {
+  #address { width: calc(100% - 24px); justify-content: space-between; }
+  #address #streetHere svg:last-child { display: none; }
+}
+@media (max-height: 580px) {
+  #explore, #address { top: 64px; }
+}
+@media (max-height: 430px) {
+  .walking .identity, .walking #lights { display: none; }
+  #address { left: var(--edge); top: 10px; transform: none; max-width: calc(100% - 130px); }
+}
+
+/* Keep the street data credit available on compact screens and in walk mode. */
+#app footer #attr {
+  display: inline;
+  max-width: none;
+  font-size: 10px;
+  white-space: nowrap;
+}
+#attr a { text-underline-offset: 2px; }
+@media (max-width: 520px) {
+  #app footer { width: calc(100% - 2 * var(--edge)); justify-content: space-between; }
+  #app footer #attr { font-size: 9px; }
+  #dataBtn { font-size: 10px; }
+}
+@media (max-height: 430px) and (min-width: 521px) {
+  .walking footer { display: flex; }
+}

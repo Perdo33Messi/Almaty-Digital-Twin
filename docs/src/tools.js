@@ -47,6 +47,7 @@ function tap(x, y) {
   }
   if (orthoMode) return;
   if (currentPanel) closePanel();
+  if (pickStreetLabel(x, y)) return;
   let candidates = [landmarks];
   for (let b of blocks.values()) if (b.mesh && b.mesh.visible) candidates.push(b.mesh);
   if (!layers.build || U.photo.value > 0.5) return;
@@ -236,6 +237,7 @@ function panelLayers() {
     ['build', '三维建筑'],
     ['trees', '树木'],
     ['roads', '道路与公园'],
+    ['names', '街道名称'],
     ['cars', '模拟车流'],
     ['pins', '地标名称'],
     ['grid', '100 m 参考网格'],
@@ -333,7 +335,7 @@ function help() {
   panel(
     'help',
     '飞行与探索',
-    '<div class="line"><span>环绕 / 改变俯仰</span><kbd>左键拖动</kbd></div><div class="line">平移地图<kbd>右键拖动</kbd></div><div class="line">推近 / 拉远<kbd>滚轮或双指</kbd></div><div class="line">移动观察点<kbd>W A S D</kbd></div><div class="line">上升 / 下降<kbd>E / Q</kbd></div><div class="line">改变方向<kbd>方向键</kbd></div><div class="line">加速<kbd>Shift</kbd></div><div class="line">播放或暂停巡游<kbd>空格</kbd></div><div class="line">隐藏或显示界面<kbd>V</kbd></div><div class="line">选择景点<kbd>1 – 8</kbd></div><div class="line">恢复初始视角<kbd>R</kbd></div><p>在叶森泰河、大阿拉木图湖或天山视角，点击景点栏上方的按钮开始飞行。拖动地图或按 Esc 即可停止。</p><hr><p>单击建筑查看高度来源，双击地面飞到该处。单击小地图快速移动，点击下方坐标可输入经纬度，点击上方方位尺可转向正北。</p><p>手机上单指旋转，双指平移或缩放。进入航拍实景后，单指即可平移。</p><p>点击量尺逐点测量水平距离，可导出 WGS84 格式的 GeoJSON 折线。</p>',
+    '<div class="line">步行模式<kbd>F / Esc</kbd></div><p>WASD / 方向键移动 · Shift 奔跑 · 拖动转向</p><hr><div class="line"><span>环绕 / 改变俯仰</span><kbd>左键拖动</kbd></div><div class="line">平移地图<kbd>右键拖动</kbd></div><div class="line">推近 / 拉远<kbd>滚轮或双指</kbd></div><div class="line">移动观察点<kbd>W A S D</kbd></div><div class="line">上升 / 下降<kbd>E / Q</kbd></div><div class="line">改变方向<kbd>方向键</kbd></div><div class="line">加速<kbd>Shift</kbd></div><div class="line">播放或暂停巡游<kbd>空格</kbd></div><div class="line">隐藏或显示界面<kbd>V</kbd></div><div class="line">选择景点<kbd>1 – 8</kbd></div><div class="line">恢复初始视角<kbd>R</kbd></div><p>在叶森泰河、大阿拉木图湖或天山视角，点击景点栏上方的按钮开始飞行。拖动地图或按 Esc 即可停止。</p><hr><p>单击建筑查看高度来源，双击地面飞到该处。单击小地图快速移动，点击下方坐标可输入经纬度，点击上方方位尺可转向正北。</p><p>手机上单指旋转，双指平移或缩放。进入航拍实景后，单指即可平移。</p><p>点击量尺逐点测量水平距离，可导出 WGS84 格式的 GeoJSON 折线。</p>',
   );
 }
 function info() {
@@ -398,11 +400,11 @@ function closeOrtho() {
   stage.classList.remove('ortho');
   $('uav').hidden = true;
   $('aerialTag').hidden = true;
-  $('attr').textContent = imported
+  $('attr').innerHTML = imported
     ? imported.local
       ? '本地影像 · Copernicus'
       : '© KazAlpineClub · Copernicus'
-    : '© OpenStreetMap · Copernicus';
+    : '<a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">© OpenStreetMap</a> · Copernicus';
   $('aleg').textContent = '镜头海拔';
   choose(oldPlace);
   clearMeasure();

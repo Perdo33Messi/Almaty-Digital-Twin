@@ -13,12 +13,12 @@ const $ = (id) => document.getElementById(id),
   cos = Math.cos;
 const canvas = $('view'),
   stage = $('app'),
-  layers = { build: true, trees: true, roads: true, pins: true, cars: true, grid: false },
+  layers = { build: true, trees: true, roads: true, names: true, pins: true, cars: true, grid: false },
   meta = { b: 118625, r: 42036, e: 59088, s: { 1: 12750, 2: 104460, 0: 1415 }, t: 2175 };
 const utm = proj4('EPSG:4326', '+proj=utm +zone=43 +datum=WGS84 +units=m +no_defs'),
   ll = (x, z) => utm.inverse([x + 658000, 4790000 - z]);
 const places = [
-  { name: '市中心', en: 'DOSTYK', x: 887, z: 160, alt: 56, d: 805, yaw: 157, ang: 8.2, ix: 0 },
+  { name: '市中心', en: 'DOSTYK', x: 887, z: 160, alt: 8, d: 842, yaw: 0, ang: 48, ix: 0 },
   { name: '共和国广场', en: 'REPUBLIC SQUARE', x: -43, z: 878, alt: 22, d: 555, yaw: 177, ang: 15, ix: 1 },
   {
     name: '升天大教堂',
@@ -218,13 +218,17 @@ function vectors() {
     let b = blockAt(Math.floor(x / 960), Math.floor(z / 960));
     b.houses.push({ id, h, base, f, p, x, z, seed: rnd() });
   }
+  const names = JSON.parse(new TextDecoder().decode(unpack('streets.json.gz')));
+  if (names.ids.length !== nr) throw new AssetError('Street index and geometry differ');
+  initStreets(names.names);
   for (let i = 0; i < nr; i++) {
     const kind = vi(),
       w = vi() / 10,
       one = vi(),
       p = points(),
-      obj = { kind, w, one, p },
+      obj = { kind, w, one, p, streetId: names.ids[i] },
       m = p.length;
+    if (obj.streetId) indexStreet(obj);
     let x0 = 1e6,
       x1 = -1e6,
       z0 = 1e6,

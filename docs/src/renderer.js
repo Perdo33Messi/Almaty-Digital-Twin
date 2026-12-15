@@ -29,10 +29,17 @@ function cameraPose() {
   let sx = eye.x - sin(r) * l,
     sz = eye.z + cos(r) * l;
   let sy = Math.max(ref.y + eye.d * sin(a), height(sx, sz) + Math.max(6, Math.min(eye.d * 0.048, 90)));
+  if (walk.active) {
+    ref.y = walk.avatar.root.position.y + eye.alt;
+    const reach = walkCameraDistance(r, l);
+    sx = eye.x - sin(r) * reach;
+    sz = eye.z + cos(r) * reach;
+    sy = Math.max(ref.y + Math.sqrt(Math.max(0, eye.d ** 2 - reach ** 2)), height(sx, sz) + 0.7);
+  }
   camera.position.set(sx, sy, sz);
   camera.up.set(0, 1, 0);
   camera.lookAt(ref);
-  camera.near = clamp(eye.d * 0.00165, 0.55, 25);
+  camera.near = walk.active ? 0.16 : clamp(eye.d * 0.00165, 0.55, 25);
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
   projected.setFromProjectionMatrix(
@@ -100,7 +107,15 @@ function animate(t) {
     !hiPending &&
     lightCycle === mode &&
     t - lastRender <
-      (software ? (traffic.visible ? 220 : 50000) : traffic.visible || U.mirrorValid.value ? 33 : 116) &&
+      (software
+        ? traffic.visible
+          ? 220
+          : 50000
+        : walk.active
+          ? 65
+          : traffic.visible || U.mirrorValid.value
+            ? 33
+            : 116) &&
     !pendingCity &&
     !pendingGround
   )
@@ -222,11 +237,14 @@ async function start() {
     pct(59, '正在载入建筑和路网');
     await nextFrame();
     vectors();
-    for (const filename of ['terrain.bin.gz', 'vectors.bin.gz', 'trees.bin.gz']) rawAssets.delete(filename);
+    for (const filename of ['terrain.bin.gz', 'vectors.bin.gz', 'trees.bin.gz', 'streets.json.gz'])
+      rawAssets.delete(filename);
     pct(81, '正在绘制市中心');
     await nextFrame();
     initGL();
     initUI();
+    // Wait for localised landmark captions before measuring their screen space.
+    await Promise.resolve();
     cameraPose();
     started = true;
     openLinkedScene();

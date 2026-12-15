@@ -149,6 +149,8 @@ function groundPaint(b, size) {
   if (layers.build) {
     g.lineJoin = 'round';
     g.lineCap = 'round';
+    // Overlapping building parts cast one shadow on the street.
+    const shadows = new Path2D();
     for (let i = -1; i <= 1; i++)
       for (let j = -1; j <= 1; j++) {
         let n = getBlock(x + 480 + i * 960, z + 480 + j * 960);
@@ -188,11 +190,15 @@ function groundPaint(b, size) {
             hull.pop();
             points.reverse();
           }
-          g.beginPath();
-          for (let q of hull) g.lineTo(q[0], q[1]);
-          fill('#0d162c8b');
+          if (hull.length > 2) {
+            shadows.moveTo(...hull[0]);
+            for (const q of hull) shadows.lineTo(q[0], q[1]);
+            shadows.closePath();
+          }
         }
       }
+    g.fillStyle = '#15233d6b';
+    g.fill(shadows);
   }
   if (layers.trees) {
     const a = b.trees;

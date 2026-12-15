@@ -39,7 +39,7 @@ async function loadSceneAssets() {
       return value;
     });
   const images = [imgSRC.sat, imgSRC.coarse, ...reliefSources];
-  const files = ['terrain.bin.gz', 'vectors.bin.gz', 'trees.bin.gz', 'software.wasm'];
+  const files = ['terrain.bin.gz', 'vectors.bin.gz', 'trees.bin.gz', 'streets.json.gz', 'software.wasm'];
   try {
     const results = await Promise.all([
       ...images.map((name) => tracked(textureImage(name))),

@@ -40,7 +40,8 @@ void main(){
  gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);
 }`;
 const scenery = `
-uniform sampler2D wideMap,cityMap,detail,customMap;
+uniform sampler2D wideMap,cityMap,detail,customMap,streetMap;
+uniform vec3 streetCenter;
 uniform vec4 rect;
 uniform vec2 offset;
 uniform float detailed,ownPhoto;
@@ -148,6 +149,16 @@ void main(){
   }
  }
  albedo=mix(albedo,a.rgb*terrainLight,a.a*(1.-smoothstep(2230.,3390.,d)));
+ // A local camera-scale texture keeps painted lines sharp at pedestrian height.
+ if(streetCenter.z>.5 && d<52.){
+   vec2 uvLocal=(x-streetCenter.xy)/96.+.5;
+   vec4 asphalt=texture2D(streetMap,vec2(uvLocal.x,1.-uvLocal.y));
+   float fade=1.-smoothstep(.30,.49,max(abs(uvLocal.x-.5),abs(uvLocal.y-.5)));
+   float shade=mix(.63,1.,smoothstep(.13,.33,albedo.r));
+   float pebble=hash(floor(x*61.))-.5;
+   float grain=(texture2D(noiseMap,x*.145).g-.5)*.13+pebble*.068*(1.-smoothstep(3.,19.,d));
+   albedo=mix(albedo,(asphalt.rgb+grain)*terrainLight*shade,asphalt.a*fade);
+ }
  albedo=mix(albedo,c,photo);
  vec2 highUV=(wp.xz-rect.xy)/rect.zw;
  if(ownPhoto>.5&&min(highUV.x,highUV.y)>=0.&&max(highUV.x,highUV.y)<=1.){
@@ -305,6 +316,8 @@ function initShaders() {
     buildings: { value: 1 },
     customMap: { value: null },
     ownPhoto: { value: 0 },
+    streetMap: { value: null },
+    streetCenter: { value: new V3(0,0,0) },
     rect: { value: new T.Vector4(0, 0, 1, 1) },
   };
   wallMat = shader(wallvert, wallfrag);

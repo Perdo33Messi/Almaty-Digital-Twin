@@ -252,7 +252,8 @@ function interrupt() {
   }
   dirty = 1;
 }
-function go(i, byTour = false) {
+function go(i, byTour = false, reset = false) {
+  if (walk.active) stopWalking();
   if (!byTour) interrupt();
   if (selected === -1 && viewMode === 1) {
     viewMode = 0;
@@ -281,6 +282,7 @@ function go(i, byTour = false) {
   }
   choose(i);
   let p = { ...places[i] };
+  if (!byTour && !reset) p.yaw = eye.yaw;
   p.yaw = eye.yaw + (((((p.yaw - eye.yaw) % 360) + 540) % 360) - 180);
   let l = dist(p.x - eye.x, p.z - eye.z);
   fly = {
@@ -294,6 +296,7 @@ function go(i, byTour = false) {
   flagDirty();
 }
 function advance(dt, t) {
+  if (walk.active) return walkStep(dt);
   flightStep(dt);
   if (auto && t >= tourNext) {
     const seq = [0, 2, 1, 10, 3, 9, 4, 8];
@@ -347,6 +350,10 @@ function translate(u, v) {
 }
 function zoom(f, cx = innerWidth * 0.5, cy = innerHeight * 0.5) {
   interrupt();
+  if (walk.active) {
+    target.d = clamp(target.d * f, 4.2, 13);
+    return;
+  }
   if (orthoMode) {
     let [ax, az] = airPoint(cx, cy);
     orthoZoom = clamp(orthoZoom / f, 0.6, 28);
@@ -378,7 +385,6 @@ function setFlat() {
     prevAngle = eye.ang;
     target.ang = 89.99;
     target.alt = 0;
-    target.yaw = Math.round(eye.yaw / 360) * 360;
     target.d = Math.max(445, eye.d);
     $('topBtn').innerText = '3D';
   }

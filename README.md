@@ -1,6 +1,6 @@
 # Almaty Digital Twin
 
-Fly from the streets of Almaty to the snowfields of the Tian Shan. Follow the Esentai River at low altitude, circle Big Almaty Lake, or take the controls and explore at your own pace.
+Find a street, walk through Almaty in third person, then fly up to the snowfields of the Tian Shan.
 
 <!-- DEMO -->
 [**Open the 3D map**](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/c22d27a6d49578c6e0c0e77fb88c61f47a0ffe91/docs/index.html) · [River flight](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/c22d27a6d49578c6e0c0e77fb88c61f47a0ffe91/docs/index.html#river) · [Big Almaty Lake](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/c22d27a6d49578c6e0c0e77fb88c61f47a0ffe91/docs/index.html#lake) · [Tian Shan](https://rawcdn.githack.com/Perdo33Messi/Almaty-Digital-Twin/c22d27a6d49578c6e0c0e77fb88c61f47a0ffe91/docs/index.html#peaks) · [Data](https://github.com/Perdo33Messi/Almaty-Digital-Twin/blob/main/DATA.md)
@@ -13,6 +13,19 @@ The interactive preview loads this public repository through [raw.githack.com](h
 ![Hotel Kazakhstan and the Kök Töbe TV tower against the foothills of the Tian Shan](docs/images/almaty.jpg)
 
 The explorer runs in a browser and uses local map data. No API key or map server is required. The interface is available in **English, 中文, Русский, Қазақша and Deutsch**.
+
+## Explore on foot
+
+The city opens facing **grid north**. Drag to rotate. The compass returns to north, and ordinary destination changes preserve your heading. Tour and flight controls start their own camera movements only when selected.
+
+Choose **Streets** to search the local index. Try **Dostyk**, **Достық**, or **Абай**. Click any street label to see its names and coordinates, check that point on Google Maps or choose **Walk from here**. The labels adapt to zoom and screen space. Toggle **Street names** in Layers.
+
+- Click **Walk** or press **F** to begin near the map centre. The fragment `#walk` opens the city on foot.
+- Move with **WASD** or the **arrow keys**. Hold **Shift** to run. Drag to look around and scroll to adjust the camera distance.
+- On a phone, use the left joystick and drag the scene to turn. Push the joystick to the rim to run. Pinch to zoom.
+- Click **Exit walk** or press **Esc** to return to the map where you stopped.
+
+Walking uses approximate building outlines and a terrain model. Simulated traffic pauses during a walk. The map works offline. An optional Google Maps link opens the selected simulated location in a separate tab.
 
 ## Take a flight
 
@@ -79,6 +92,8 @@ The live site is the `docs/` directory. The scripts run in the order listed in [
 | [src/terrain.js](docs/src/terrain.js), [city.js](docs/src/city.js), [water.js](docs/src/water.js) | Terrain tiles, buildings, trees, traffic and river geometry |
 | [src/shaders.js](docs/src/shaders.js), [renderer.js](docs/src/renderer.js), [fallback.js](docs/src/fallback.js) | WebGL shading, lake reflections and the WebAssembly fallback |
 | [src/start.js](docs/src/start.js), [flight.js](docs/src/flight.js), [controls.js](docs/src/controls.js) | Shareable destinations, flight paths and user input |
+| [src/streets.js](docs/src/streets.js) and [build_street_names.py](tools/build_street_names.py) | Projected labels, local multilingual search and street data preparation |
+| [src/walking.js](docs/src/walking.js), [avatar.js](docs/src/avatar.js), [collision.js](docs/src/collision.js) | Movement, character animation, close-up road textures and collision checks |
 | [src/tools.js](docs/src/tools.js), [imagery.js](docs/src/imagery.js), [i18n.js](docs/src/i18n.js) | Measurement, image import and translations |
 
 Run `python3 tests/check.py` to validate the assets and local references. If Node.js is installed, this also checks JavaScript syntax. The optional browser tests require Python Playwright and Chromium.

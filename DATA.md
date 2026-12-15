@@ -34,12 +34,28 @@ z = 4790000 − N         N = 4790000 − z
 
 The compass follows grid north. The ruler sums horizontal distances in this grid, without accounting for the slope of the ground. Exported GeoJSON uses WGS 84 longitude, latitude order.
 
+## Street names and walking
+
+The [street index](docs/assets/streets.json.gz) uses the same [12 December 2026 Kazakhstan extract](https://download.geofabrik.de/asia/kazakhstan/kazakhstan-261212.osm.pbf) as the geometry. © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The matching script checks road class, endpoints and every retained vertex in order, allowing a decimetre per axis for rounding. This tolerance describes the data join only.
+
+All 42,036 road and path segments were matched. Of those, **9,021 segments** have a name in at least one of the four fields below. This includes 4,487 segments with an English name. Segments without a recorded name remain unnamed. Several segments can belong to the same street. The viewer prioritises the selected language where available, otherwise a recorded local name. The Google Maps links are optional coordinate lookups. Google map tiles and street databases are excluded from the download.
+
+The walking character follows the elevation grid. The game uses approximate footprint and water checks. The road markings, shadows and walkable surfaces are illustrative. Trees, vehicles, steps, gates and bridge decks lack individual collision models. The software renderer uses a simpler road texture and omits the character's contact shadow.
+
+To rebuild the index, download the extract linked above and run these commands from the repository root with Python 3.10 or newer.
+
+```sh
+python3 -m pip install osmium pyproj
+python3 tools/build_street_names.py kazakhstan-261212.osm.pbf docs/assets/vectors.bin.gz docs/assets/streets.json.gz
+```
+
 ## Asset formats
 
-Files live in [docs/assets](docs/assets/). All three compressed datasets use gzip. The formats below describe their uncompressed contents. See the decoders in [docs/src](docs/src/).
+Files live in [docs/assets](docs/assets/). All four compressed datasets use gzip. The formats below describe their uncompressed contents. See the decoders in [docs/src](docs/src/).
 
 | File | Layout |
 | --- | --- |
+| `streets.json.gz` | UTF-8 JSON. The 59,088 entries in `ids` follow the original way and area order. Zero means no name. Positive entries use one-based indexing into `names`, whose rows are `[name, name:kk, name:ru, name:en]`. |
 | `terrain.bin.gz` | 2,561 × 2,561 samples in row-major order from the northwest corner at local (−38,400, −23,040). Columns increase x and rows increase z by 30 m. The first half holds low bytes and the second half high bytes. Combine corresponding bytes, ZigZag-decode each unsigned 16-bit value and sum deltas from zero at the start of each row. Multiply by 0.5 for metres. |
 | `vectors.bin.gz` | Three counts followed by 118,625 building records, 59,088 way or area records and 2,175 tree points. All fields use ZigZag-encoded integers stored in unsigned 7-bit varints, least significant group first. |
 | `trees.bin.gz` | Additional vegetation placements. Read signed little-endian 16-bit pairs of x and z deltas in metres. Sum from (0, 0) across the entire stream. |

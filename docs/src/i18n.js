@@ -1,6 +1,23 @@
 (() => {
   'use strict';
   const dictionary = {
+    "街道": ["Streets", "Улицы", "Көшелер", "Straßen"],
+    "步行": ["Walk", "Пешком", "Жаяу", "Zu Fuß"],
+    "搜索街道": ["Find a street", "Найти улицу", "Көше іздеу", "Straße suchen"],
+    "街道名称": ["Street names", "Названия улиц", "Көше атаулары", "Straßennamen"],
+    "步行模式 · F": ["Walk · F", "Пешком · F", "Жаяу · F", "Zu Fuß · F"],
+    "步行模式": ["Walking mode", "Пеший режим", "Жаяу жүру", "Zu Fuß"],
+    "在 Google 地图中查看": ["View on Google Maps", "Открыть в Google Картах", "Google карталарында ашу", "In Google Maps öffnen"],
+    "退出步行": ["Exit walk", "Выйти", "Шығу", "Beenden"],
+    "移动摇杆": ["Movement joystick", "Джойстик движения", "Қозғалыс джойстигі", "Steuerknüppel"],
+    "WASD / 方向键移动 · Shift 奔跑 · 拖动转向": ["WASD or arrows to move · Shift to run · Drag to look around", "WASD / стрелки — движение · Shift — бег · Перетащите для обзора", "WASD / бағыттауыштар — жүру · Shift — жүгіру · Сүйреп бұру", "WASD / Pfeile zum Gehen · Shift zum Rennen · Ziehen zum Drehen"],
+    "摇杆移动 · 拖动转向": ["Move with the joystick · Drag to look around", "Джойстик для ходьбы · Жест для обзора", "Джойстикпен жүру · Сүйреп бұру", "Gehen mit Joystick · Ziehen zum Drehen"],
+    "从这里步行": ["Walk from here", "Идти отсюда", "Осы жерден жүру", "Hier losgehen"],
+    "此处无法落脚，请选择附近街道": ["Choose a nearby street with room to walk.", "Выберите доступную улицу поблизости.", "Жақын маңдағы ашық көшені таңдаңыз.", "Bitte eine begehbare Straße in der Nähe wählen."],
+    "未找到街道": ["No matching streets", "Улицы не найдены", "Ешбір көше табылмады", "Keine Straße gefunden"],
+    "附近街道": ["Nearby streets", "Ближайшие улицы", "Жақын көшелер", "Straßen in der Nähe"],
+    "更多街道": ["Show more streets", "Ещё улицы", "Тағы көшелер", "Weitere Straßen"],
+    "搜索结果 · {0}": ["Matches · {0}", "Найдено · {0}", "Нәтижелер · {0}", "Treffer · {0}"],
     当前叠加影像: [
       'Current overlay',
       'Наложенное изображение',

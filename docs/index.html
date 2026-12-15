@@ -8,14 +8,14 @@
     <title>阿拉木图与天山 · 3D</title>
     <meta
       name="description"
-      content="Fly from central Almaty to the Tian Shan in an interactive 3D map. Follow the Esentai River and orbit Big Almaty Lake."
+      content="Search for streets, walk through Almaty in third person or fly from downtown to the Tian Shan in an interactive 3D map."
     />
     <meta property="og:url" content="https://perdo33messi.github.io/Almaty-Digital-Twin/" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Almaty &amp; the Tian Shan in 3D" />
     <meta
       property="og:description"
-      content="Take a flight over Almaty, follow the Esentai and explore the peaks of the Tian Shan."
+      content="Walk the streets of Almaty, follow the Esentai and explore the peaks of the Tian Shan."
     />
     <meta property="og:image" content="https://perdo33messi.github.io/Almaty-Digital-Twin/images/almaty.jpg" />
     <meta
@@ -35,6 +35,9 @@
           d="M1 35 19.85 4l6.3 10.3-3.7 6-2.6-4.4L8.36 35zm12.1-.1L30 7.1 47 35h-7.3L30 18.97l-9.68 15.95zm12.1 0 4.84-8 4.8 8z"
         />
       </symbol>
+      <symbol id="foot"><circle cx="13.5" cy="4" r="2"/><path d="m5 12 3-4 5-.7 2.5 4.2 4 1.5M12 8l-2 6 4.7 3.1L16 22M10 14l-2.2 5L4 22"/></symbol>
+      <symbol id="findRoad"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
+      <symbol id="external"><path d="M13 4h7v7M20 4 9 15m1-10H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></symbol>
       <symbol id="flight">
         <path d="M3 9.5 21 3l-6.5 18-3-8.5z" />
         <path d="M11.5 12.5 21 3" />
@@ -110,7 +113,29 @@
       ><span id="pix" hidden></span> <canvas id="view" aria-label="可交互的阿拉木图三维地图"></canvas
       ><canvas id="uav" hidden></canvas>
       <div class="shade"></div>
+      <canvas id="streetLabels" aria-hidden="true"></canvas>
       <div id="markers"></div>
+      <div id="explore" class="glass">
+        <button id="searchRoad" aria-label="搜索街道" title="搜索街道">
+          <svg aria-hidden="true"><use href="#findRoad"/></svg><span>街道</span>
+        </button>
+        <button id="walkBtn" title="步行模式 · F">
+          <svg aria-hidden="true"><use href="#foot"/></svg><span>步行</span>
+        </button>
+      </div>
+      <div id="onFoot" hidden>
+        <div id="address" class="glass">
+          <a id="streetHere" target="_blank" rel="noopener noreferrer" title="在 Google 地图中查看">
+            <svg><use href="#pin"/></svg><b></b><svg><use href="#external"/></svg>
+          </a>
+          <button id="leaveWalk"><svg aria-hidden="true"><use href="#close"/></svg><span>退出步行</span></button>
+        </div>
+        <div id="pad" class="glass" role="group" aria-label="移动摇杆"><div></div></div>
+        <div id="walkHelp" class="glass">
+          <span>WASD / 方向键移动 · Shift 奔跑 · 拖动转向</span>
+          <span>摇杆移动 · 拖动转向</span>
+        </div>
+      </div>
       <svg id="route"></svg><div id="dots"></div>
       <header
         ><div class="identity"
@@ -199,7 +224,7 @@
         ><div id="aleg">镜头海拔</div></div
       >
       <footer
-        ><span id="attr">© OpenStreetMap · Copernicus</span
+        ><span id="attr"><a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">© OpenStreetMap</a> · Copernicus</span
         ><button id="dataBtn"><span data-icon="info"></span> 数据与精度</button></footer
       >
       <div class="glass panel" id="panel" hidden></div>
@@ -241,6 +266,10 @@
     <script src="src/flight.js"></script>
     <script src="src/tools.js"></script>
     <script src="src/controls.js"></script>
+    <script src="src/streets.js"></script>
+    <script src="src/avatar.js"></script>
+    <script src="src/collision.js"></script>
+    <script src="src/walking.js"></script>
     <script src="src/start.js"></script>
   </body>
 </html>

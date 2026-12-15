@@ -13,6 +13,10 @@ const sceneLinks = Object.freeze({
 const sceneIds = Object.values(sceneLinks);
 function openLinkedScene(event) {
   const key = location.hash.slice(1).toLowerCase() || 'city';
+  if (key === 'walk') {
+    if (!walk.active) startWalking();
+    return;
+  }
   if (!Object.hasOwn(sceneLinks, key)) return;
   const id = sceneLinks[key];
   if (event || id === 5) {
@@ -21,7 +25,7 @@ function openLinkedScene(event) {
   }
   // Start directly at the shared destination, avoiding a flight through every intermediate tile.
   choose(id);
-  Object.assign(eye, places[id]);
+  Object.assign(eye, places[id], { yaw: 0 });
   Object.assign(target, eye);
   cameraPose();
 }

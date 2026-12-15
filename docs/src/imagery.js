@@ -180,7 +180,7 @@ function locateTif() {
     z: p.z + p.h / 2,
     alt: 0,
     ang: 68,
-    yaw: 0,
+    yaw: eye.yaw,
     d: clamp(Math.max(p.h, p.w / camera.aspect) * 1.58, 42, 17700),
   });
   Object.assign(eye, target);
